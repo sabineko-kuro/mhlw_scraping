@@ -1,0 +1,17 @@
+python /Users/onooka/Desktop/hellowork/hellowork.py --area 
+
+
+python /Users/onooka/Desktop/hellowork/hellowork.py --area hokkaido_tohoku chugoku shikoku
+python /Users/onooka/Desktop/hellowork/hellowork.py --area kanto
+python /Users/onooka/Desktop/hellowork/hellowork.py --area koshinetsu_hokuriku kyushu_okinawa
+python /Users/onooka/Desktop/hellowork/hellowork.py --area tokai
+python /Users/onooka/Desktop/hellowork/hellowork.py --area kinki
+
+python /Users/onooka/Desktop/hellowork/hellowork.py --area hokkaido_tohoku
+python /Users/onooka/Desktop/hellowork/hellowork.py --area kanto
+python /Users/onooka/Desktop/hellowork/hellowork.py --area koshinetsu_hokuriku
+python /Users/onooka/Desktop/hellowork/hellowork.py --area tokai
+python /Users/onooka/Desktop/hellowork/hellowork.py --area kinki
+python /Users/onooka/Desktop/hellowork/hellowork.py --area chugoku
+python /Users/onooka/Desktop/hellowork/hellowork.py --area shikoku
+python /Users/onooka/Desktop/hellowork/hellowork.py --area kyushu_okinawa
