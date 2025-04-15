@@ -1,0 +1,6 @@
+# requirements.txt
+selenium
+pandas
+webdriver-manager
+beautifulsoup4
+tqdm
