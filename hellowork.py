@@ -13,6 +13,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.chrome import ChromeDriverManager
 from bs4 import BeautifulSoup
+import re
 
 # === 処理開始時刻を記録 ===
 start_time = time.time()
@@ -56,9 +57,9 @@ if actual_binary_name != expect_binary_name:
 if os.name != 'nt':  # Windows以外の場合のみ実行権限を付与
     st = os.stat(webdriver_path)
     os.chmod(webdriver_path, st.st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
-    print(f"実行権限を付与しました: {webdriver_path}")
 chrome_service = Service(executable_path=webdriver_path)
 driver = webdriver.Chrome(service=chrome_service, options=options)
+print("✅ ChromeDriver 準備完了")
 wait = WebDriverWait(driver, 10)
 
 # === ブロックIDマッピング ===
@@ -72,6 +73,18 @@ AREA_CHECKBOX_IDS = {
     'shikoku': 'ID_cbShikoku1',
     'kyushu_okinawa': 'ID_cbKyushu_Okinawa1'
 }
+
+# === 追加処理：フォーマット統一関数 ===
+def format_name(text: str) -> str:
+    if not text: return ""
+    text = re.sub(r'[ \u00A0\u2000-\u200B\u3000\t]+', '　', text)
+    法人種別 = ('株式会社', '有限会社', '合同会社', '合名会社', '合資会社', '一般社団法人', '公益社団法人', '一般財団法人', '公益財団法人', '特定非営利活動法人', 'ＮＰＯ法人')
+    for corp_type in 法人種別:
+        escaped_corp_type = re.escape(corp_type)
+        text = re.sub(rf'\s*?({escaped_corp_type})\s*', r'\1', text)
+        text = re.sub(rf'　+({escaped_corp_type})', r'\1', text)
+        text = re.sub(rf'({escaped_corp_type})　+', r'\1', text)
+    return text.strip('　 ')
 
 # === 詳細ページの値を取得する関数 ===
 def get_detail_value(href: str, target_year: str) -> dict:
@@ -91,8 +104,8 @@ def get_detail_value(href: str, target_year: str) -> dict:
 
         result = {
             '許可番号': get_text('#ID_lbKyokatodokedeNo'),
-            '事業主氏名': get_text('#ID_lbJigyonushiName'),
-            '事業所名称': get_text('#ID_lbJigyoshoName'),
+            '事業主氏名': format_name(get_text('#ID_lbJigyonushiName')),
+            '事業所名称': format_name(get_text('#ID_lbJigyoshoName')),
             '所在地': get_text('#ID_lbJigyoshoAddress').replace('\n', ''),
             '電話番号': get_text('#ID_lbTel'),
             f'{target_year}実績': '該当年度なし'
