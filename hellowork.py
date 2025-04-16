@@ -78,7 +78,21 @@ AREA_CHECKBOX_IDS = {
 def format_name(text: str) -> str:
     if not text: return ""
     text = re.sub(r'[ \u00A0\u2000-\u200B\u3000\t]+', '　', text)
-    法人種別 = ('株式会社', '有限会社', '合同会社', '合名会社', '合資会社', '一般社団法人', '公益社団法人', '一般財団法人', '公益財団法人', '特定非営利活動法人', 'ＮＰＯ法人')
+    法人種別 = (
+        '株式会社',
+        '有限会社',
+        '合同会社',
+        '合名会社',
+        '合資会社',
+        '一般社団法人',
+        '公益社団法人',
+        '一般財団法人',
+        '公益財団法人',
+        '特定非営利活動法人',
+        'ＮＰＯ法人',
+        '事業協同組合',
+        '農業協同組合'
+        )
     for corp_type in 法人種別:
         escaped_corp_type = re.escape(corp_type)
         text = re.sub(rf'\s*?({escaped_corp_type})\s*', r'\1', text)
